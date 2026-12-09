@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+*.egg
+
+# Tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data — the workspace lives outside the repository, but never commit one
+*.sqlite-wal
+*.sqlite-shm
+workspace.sqlite
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/

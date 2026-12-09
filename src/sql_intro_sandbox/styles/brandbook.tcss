@@ -1,0 +1,584 @@
+/*
+ * SQL Introduction Sandbox — brandbook stylesheet.
+ *
+ * Palette and usage rules come from the official brandbook:
+ *   https://sergeyromanenko.com/about/brandbook/
+ *
+ * The hex values are declared once here and once in `theme.py`, which feeds
+ * Rich renderables and the Textual theme. Do not add colours that the
+ * brandbook does not define.
+ *
+ *   Paper     #f3f0eb  page ground
+ *   Surface   #faf7f2  recessed blocks, quiet panels
+ *   Card      #fffefd  elevated surfaces, used sparingly
+ *   Ink       #302d29  primary text
+ *   Ink Deep  #24211e  reserved dark plates
+ *   Muted     #655d51  secondary prose
+ *   Label     #726857  low-emphasis labels, always italic
+ *   Line      #e4dcce  quiet hairline
+ *   Rule      #cfc3ae  firm printed stroke
+ *   Terracotta #9a5b3c single interaction accent
+ *   Olive     #5f6647  expedition and nature markers
+ *   Ochre     #a8863c  archive markers, fills and rules only
+ *   Stone     #b8a994  quiet fills
+ *   Hover     #f1ebe1  soft hover backgrounds
+ *   Accent fg #fffaf5  text on terracotta and dark plates
+ */
+
+Screen {
+    background: $paper;
+    color: $ink;
+}
+
+Header {
+    background: $surface;
+    color: $ink;
+    border-bottom: solid $rule;
+}
+
+Header > .header--title {
+    color: $ink;
+    text-style: bold;
+}
+
+Header > .header--subtitle {
+    color: $label;
+    text-style: italic;
+}
+
+Footer {
+    background: $paper;
+    color: $muted;
+}
+
+Footer > .footer--key {
+    background: $hover-wash;
+    color: $terracotta;
+    text-style: bold;
+}
+
+Footer > .footer--description {
+    color: $muted;
+}
+
+/* ------------------------------------------------------------------ */
+/* Navigation                                                          */
+/* ------------------------------------------------------------------ */
+
+TabbedContent {
+    height: 1fr;
+}
+
+Tabs {
+    background: $paper;
+}
+
+ContentTabs {
+    background: $paper;
+    border-bottom: solid $rule;
+}
+
+Tab {
+    background: $paper;
+    color: $label;
+    padding: 0 2;
+}
+
+Tab:hover {
+    color: $terracotta;
+    background: $hover-wash;
+}
+
+Tab.-active {
+    background: $paper;
+    color: $terracotta;
+    text-style: bold;
+}
+
+Tab:focus {
+    color: $terracotta;
+}
+
+TabPane {
+    background: $paper;
+    padding: 1 2;
+}
+
+/* ------------------------------------------------------------------ */
+/* Buttons                                                             */
+/* ------------------------------------------------------------------ */
+
+Button {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 3;
+    padding: 0 1;
+    margin: 0;
+    background: $surface-card;
+    color: $ink;
+    border: tall $rule;
+    text-align: center;
+    content-align: center middle;
+    text-wrap: nowrap;
+}
+
+Button:hover {
+    background: $hover-wash;
+    border: tall $terracotta;
+    color: $ink;
+}
+
+Button:focus {
+    background: $surface-card;
+    border: tall $terracotta;
+    color: $ink;
+    text-style: bold;
+}
+
+Button.-primary {
+    background: $terracotta;
+    color: $accent-fg;
+    border: tall $terracotta;
+    text-style: bold;
+}
+
+Button.-primary:hover {
+    background: $terracotta;
+    border: tall $ink-deep;
+    color: $accent-fg;
+}
+
+Button.-primary:focus {
+    background: $terracotta;
+    border: tall $ink-deep;
+    color: $accent-fg;
+}
+
+Button.-error {
+    background: $surface-card;
+    color: $terracotta;
+    border: tall $terracotta;
+}
+
+Button.-error:hover {
+    background: $hover-wash;
+    color: $terracotta;
+    border: tall $terracotta;
+}
+
+Button.-error:focus {
+    background: $hover-wash;
+    color: $terracotta;
+    border: tall $terracotta;
+}
+
+Button:disabled {
+    background: $paper;
+    color: $stone;
+    border: tall $line;
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared parts                                                        */
+/* ------------------------------------------------------------------ */
+
+.panel-heading {
+    height: 1;
+    color: $label;
+    text-style: italic;
+    padding: 0 1;
+}
+
+ListView {
+    background: $surface;
+    border: solid $line;
+    height: 1fr;
+    padding: 0;
+}
+
+ListView > ListItem {
+    background: $surface;
+    color: $ink;
+    padding: 0 1;
+}
+
+ListView > ListItem.--highlight {
+    background: $terracotta;
+    color: $accent-fg;
+    text-style: bold;
+    border-left: inner $accent-fg;
+}
+
+ListView:focus > ListItem.--highlight {
+    background: $terracotta;
+    color: $accent-fg;
+}
+
+Input {
+    background: $surface-card;
+    color: $ink;
+    border: tall $rule;
+}
+
+Input:focus {
+    border: tall $terracotta;
+}
+
+DataTable {
+    background: $surface;
+    color: $ink;
+}
+
+DataTable > .datatable--header {
+    background: $surface;
+    color: $label;
+    text-style: italic;
+}
+
+DataTable > .datatable--odd-row {
+    background: $paper;
+}
+
+DataTable > .datatable--hover {
+    background: $hover-wash;
+    color: $ink;
+}
+
+DataTable > .datatable--cursor {
+    background: $terracotta;
+    color: $accent-fg;
+}
+
+DataTable > .datatable--header-cursor {
+    background: $ochre;
+    color: $ink-deep;
+}
+
+Scrollbar {
+    background: $paper;
+}
+
+Scrollbar > .scrollbar--bar {
+    color: $stone;
+}
+
+Scrollbar > .scrollbar--bar:hover {
+    color: $terracotta;
+}
+
+/* ------------------------------------------------------------------ */
+/* SQL editor                                                          */
+/* ------------------------------------------------------------------ */
+
+SqlEditor {
+    height: 1fr;
+    background: $surface-card;
+    border: solid $line;
+}
+
+SqlEditor:focus {
+    border: solid $terracotta;
+}
+
+SqlEditor > .text-area--gutter {
+    background: $surface;
+    color: $stone;
+}
+
+SqlEditor > .text-area--cursor-line {
+    background: $hover-wash;
+}
+
+SqlEditor > .text-area--cursor-gutter {
+    background: $surface;
+    color: $terracotta;
+}
+
+/* ------------------------------------------------------------------ */
+/* Overview                                                            */
+/* ------------------------------------------------------------------ */
+
+OverviewPane {
+    height: 1fr;
+}
+
+#overview-body {
+    height: auto;
+    padding-bottom: 1;
+}
+
+#overview-actions {
+    height: auto;
+    padding-top: 1;
+}
+
+#overview-actions Button {
+    margin-right: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Browse                                                              */
+/* ------------------------------------------------------------------ */
+
+#browse-toolbar {
+    height: 3;
+    margin-bottom: 1;
+}
+
+#browse-search {
+    width: 1fr;
+    margin-right: 1;
+}
+
+#browse-count {
+    height: 1;
+    color: $label;
+    padding: 0 1;
+}
+
+#browse-body {
+    height: 1fr;
+}
+
+#browse-table {
+    width: 2fr;
+}
+
+#browse-details {
+    width: 1fr;
+}
+
+PlayerDetails {
+    height: 1fr;
+    padding: 1 2;
+    border-left: solid $line;
+    background: $surface;
+    overflow-y: auto;
+}
+
+/* ------------------------------------------------------------------ */
+/* SQL Console                                                         */
+/* ------------------------------------------------------------------ */
+
+#sql-editor {
+    height: 45%;
+    min-height: 6;
+}
+
+#console-actions {
+    height: auto;
+    padding-top: 1;
+    margin-bottom: 1;
+}
+
+#console-actions Button {
+    margin-right: 1;
+}
+
+#console-hint {
+    width: 1fr;
+    color: $label;
+    text-align: right;
+    content-align: right middle;
+    text-wrap: nowrap;
+}
+
+#console-status {
+    height: auto;
+    min-height: 1;
+    padding: 0 1;
+    color: $muted;
+}
+
+#console-results {
+    height: 1fr;
+}
+
+ResultTable {
+    height: 1fr;
+}
+
+ResultTable .result-empty {
+    padding: 1 2;
+    color: $muted;
+    text-style: italic;
+}
+
+/* ------------------------------------------------------------------ */
+/* Examples                                                            */
+/* ------------------------------------------------------------------ */
+
+#examples-body {
+    height: 1fr;
+}
+
+#topic-column {
+    width: 22;
+}
+
+#example-column {
+    width: 30;
+    margin-left: 1;
+}
+
+#example-detail-column {
+    width: 1fr;
+    margin-left: 1;
+}
+
+#example-detail-scroll {
+    height: 1fr;
+    background: $surface-card;
+    border: solid $line;
+    padding: 0 1;
+}
+
+#example-detail {
+    height: auto;
+}
+
+#example-actions {
+    height: auto;
+    padding-top: 1;
+}
+
+#example-actions Button {
+    width: 1fr;
+    max-width: 34;
+    margin-bottom: 1;
+}
+
+#example-result-panel {
+    height: 11;
+    display: none;
+    margin-top: 1;
+    border-top: solid $rule;
+}
+
+#example-result-status {
+    height: auto;
+    min-height: 1;
+    padding: 0 1;
+    color: $muted;
+}
+
+#example-results {
+    height: 1fr;
+}
+
+/* Narrow terminals: keep every control reachable. */
+#topic-column.-narrow {
+    width: 18;
+}
+
+#example-column.-narrow {
+    width: 25;
+}
+
+/* ------------------------------------------------------------------ */
+/* Schema                                                              */
+/* ------------------------------------------------------------------ */
+
+#schema-title {
+    height: auto;
+    min-height: 1;
+    padding: 0 1;
+}
+
+#schema-table {
+    height: 1fr;
+}
+
+#schema-sql {
+    height: auto;
+    max-height: 40%;
+    border-top: solid $line;
+    padding-top: 1;
+    background: $surface-card;
+}
+
+/* ------------------------------------------------------------------ */
+/* Modals                                                              */
+/* ------------------------------------------------------------------ */
+
+ConfirmScreen {
+    align: center middle;
+    background: $ink-deep 60%;
+}
+
+ConfirmScreen > Vertical {
+    width: 68;
+    max-width: 90%;
+    height: auto;
+    padding: 1 2;
+    border: thick $terracotta;
+    background: $surface-card;
+}
+
+ConfirmScreen #confirm-message {
+    height: auto;
+    margin: 1 0;
+    color: $muted;
+}
+
+ConfirmScreen Horizontal {
+    height: auto;
+}
+
+ConfirmScreen Button {
+    margin-right: 1;
+}
+
+HelpScreen {
+    align: center middle;
+    background: $ink-deep 60%;
+}
+
+HelpScreen > Vertical {
+    width: 72;
+    max-width: 92%;
+    height: auto;
+    padding: 1 2;
+    border: thick $rule;
+    background: $surface-card;
+}
+
+HelpScreen #help-title {
+    height: auto;
+}
+
+HelpScreen #help-body {
+    height: auto;
+    margin: 1 0;
+}
+
+HelpScreen Button {
+    margin-top: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Status strip                                                        */
+/* ------------------------------------------------------------------ */
+
+StatusBar {
+    dock: bottom;
+    height: 1;
+    padding: 0 2;
+    background: $surface;
+    color: $label;
+    border-top: solid $line;
+}
+
+StatusBar.-error {
+    color: $terracotta;
+    text-style: bold;
+}
+
+StatusBar.-success {
+    color: $olive;
+}
+
+StatusBar.-busy {
+    color: $ochre;
+}

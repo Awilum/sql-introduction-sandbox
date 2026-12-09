@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sql-introduction-sandbox"
+dynamic = ["version"]
+description = "A free, offline terminal SQL playground built with Python, Textual and SQLite"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sergey Romanenko", email = "awilum@msn.com" }]
+keywords = [
+    "sql",
+    "sqlite",
+    "education",
+    "textual",
+    "tui",
+    "terminal",
+    "sandbox",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: SQL",
+    "Topic :: Education",
+    "Topic :: Database",
+]
+dependencies = [
+    "textual[syntax]>=8.2.8,<9",
+    "platformdirs>=4.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+sql-introduction-sandbox = "sql_intro_sandbox.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Awilum/sql-introduction-sandbox"
+Documentation = "https://github.com/Awilum/sql-introduction-sandbox#readme"
+Repository = "https://github.com/Awilum/sql-introduction-sandbox"
+Database = "https://github.com/Awilum/sql-introduction-database"
+Book = "https://sql.sergeyromanenko.com/books/sql-introduction/"
+Website = "https://sql.sergeyromanenko.com/"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+sql_intro_sandbox = [
+    "assets/database-manifest.json",
+    "assets/database/*.sqlite",
+    "assets/examples/*.sql",
+    "styles/*.tcss",
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "sql_intro_sandbox.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

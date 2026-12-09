@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "dataset_name": "Players",
+  "dataset_version": "1.0.0",
+  "source_repository": "https://github.com/Awilum/sql-introduction-database",
+  "source_revision": "unversioned",
+  "source_dirty": false,
+  "sqlite_sha256": "0e1a22d3460381c34af67ca99801b163862158f4e56970883dce7fecb0e3167f",
+  "record_count": 50,
+  "column_count": 14,
+  "examples": [
+    {
+      "file": "01-select.sql",
+      "sha256": "60f61685d43d4891bff629bb6fb48a3c9c7cb0b8c475262abf7f79a5820f55be"
+    },
+    {
+      "file": "02-sorting.sql",
+      "sha256": "adc40cdda93f84dfc3f4b4a8f1dfdca7c140779ba6bcb1d465a085d57a75d1ee"
+    },
+    {
+      "file": "03-filtering.sql",
+      "sha256": "38c7ec0615773f731d5688de6067168dcc9622d886948eee65c25c9e6f47bc45"
+    },
+    {
+      "file": "04-aliases.sql",
+      "sha256": "870e596fa9fa2c20b66e5cb422c5b1a48248b3ff8ce37e0948b8974a09bb18e5"
+    },
+    {
+      "file": "05-grouping.sql",
+      "sha256": "8a87a588ff9f975d416c4502c95e6a49efc8f29756fc96c776d784f7604db882"
+    },
+    {
+      "file": "06-aggregate-functions.sql",
+      "sha256": "d107fb9a0e05a1b40b555f8a59f42db970e0e3dba5917e4f391753bbd1f54a5f"
+    }
+  ]
+}
