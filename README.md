@@ -1,7 +1,6 @@
 # SQL Introduction Sandbox
 
-**A free, offline SQL playground for your terminal — built with Python, Textual
-and SQLite.**
+**A free, offline SQL playground for your terminal — built with Python and SQLite.**
 
 Browse a real 50-record database, write SQL with syntax highlighting, run it
 with `Ctrl+Enter`, inspect results and the schema, and load the examples from
@@ -9,9 +8,7 @@ the [SQL Introduction](https://github.com/Awilum/sql-introduction) book. It
 installs in one command, needs no MySQL server, no browser and no network
 connection, and keeps your experiments in a private workspace.
 
-```text
-Overview | Browse | SQL Console | Examples | Schema
-```
+![preview](./preview.png)
 
 ## Why install it
 
@@ -256,13 +253,12 @@ behave the same, while date and string functions can differ.
 
 ## License and attribution
 
-**Application code:** MIT — see [LICENSE](LICENSE).
+**Application code:** MIT — see [LICENSE](LICENSE).  
 **Bundled dataset and SQL examples:** MIT, synchronized from SQL Introduction
-Database.
+Database.  
 **Documentation and screenshots:** © Sergey Romanenko, CC BY-NC 4.0.
-See [NOTICE.md](NOTICE.md) for the exact scope.
+See [NOTICE.md](NOTICE.md) for the exact scope.  
 
-The SQL Introduction book is © Sergey Romanenko, CC BY-NC 4.0.
+The SQL Introduction book is © Sergey Romanenko, CC BY-NC 4.0.  
 
-Author: **Sergey Romanenko** — [website](https://sergeyromanenko.com/) ·
-[GitHub](https://github.com/Awilum) · [Telegram](https://awilum.t.me)
+**Author:** Sergey Romanenko ([website](https://sergeyromanenko.com/), [GitHub](https://github.com/Awilum), [Telegram](https://awilum.t.me))

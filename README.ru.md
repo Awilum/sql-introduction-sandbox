@@ -1,6 +1,6 @@
 # SQL Introduction Sandbox
 
-**Бесплатная офлайн-песочница SQL для терминала на Python, Textual и SQLite.**
+**Бесплатная офлайн-песочница SQL для терминала на Python и SQLite.**
 
 Настоящая учебная база из 50 игроков, редактор SQL с подсветкой синтаксиса,
 таблица результатов, просмотр схемы и примеры из книги
@@ -8,9 +8,7 @@
 одной командой, не требует сервера MySQL, браузера и интернета, а ваши
 эксперименты хранятся в отдельной рабочей копии.
 
-```text
-Overview | Browse | SQL Console | Examples | Schema
-```
+![preview](./preview.png)
 
 ## Зачем устанавливать
 
@@ -207,11 +205,10 @@ DML, DDL, примеры, сброс, сохранение данных, изм�
 
 ## Лицензия и авторство
 
-**Код приложения:** MIT — см. [LICENSE](LICENSE).
+**Код приложения:** MIT — см. [LICENSE](LICENSE).  
 **Встроенная база и примеры SQL:** MIT, синхронизированы из SQL Introduction
-Database.
+Database.  
 **Документация и скриншоты:** © Сергей Романенко, CC BY-NC 4.0.
-Точные границы — в [NOTICE.md](NOTICE.md).
+Точные границы — в [NOTICE.md](NOTICE.md).  
 
-Автор: **Сергей Романенко** — [сайт](https://sergeyromanenko.com/) ·
-[GitHub](https://github.com/Awilum) · [Telegram](https://awilum.t.me)
+Автор: **Сергей Романенко** — ([website](https://sergeyromanenko.com/), [GitHub](https://github.com/Awilum), [Telegram](https://awilum.t.me))
